@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>North Pole Lockdown | Mrs. Owens</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#162d31;background:#091e23;--pine:#103f3a;--mint:#b8f5d3;--light:#edf7f1;--gold:#f8d99c;--line:#d4e2db}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% -15%,#1b6354 0,transparent 48%),radial-gradient(ellipse at 0% 20%,#153940 0,transparent 45%),#091e23}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 5px 17px/113px 103px,radial-gradient(circle,#fff 0 1px,transparent 1.5px) 18px 9px/167px 143px;opacity:.21}
+.wrap{position:relative;width:min(1050px,100% - 32px);margin:auto;padding:24px 0 38px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e9fff4;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid #528077}
+.brand{font-size:.82rem;letter-spacing:.13em;font-weight:850;text-transform:uppercase}
+.top-actions{display:flex;align-items:center;gap:12px}
+.top-actions span{font-size:.85rem;color:#d6f3e6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+article{background:#fbfdf9;border-radius:22px;padding:clamp(20px,4vw,40px);box-shadow:0 12px 32px #0004;min-width:0}
+.sidebar{background:#14343a;color:#e8faf3;border:1px solid #537970;border-radius:19px;padding:18px}
+h1,h2,h3,p{margin:0 0 .7em}
+h1,h2{line-height:1.12;letter-spacing:-.035em}
+h1{font-size:clamp(2.2rem,6vw,4rem);margin:.2em 0 .3em}
+h2{font-size:clamp(1.65rem,4vw,2.35rem)}
+h3{font-size:1.06rem}
+.hero{padding:clamp(20px,4vw,40px);margin:calc(-1 * clamp(20px,4vw,40px));margin-bottom:24px;border-radius:22px 22px 0 0;background:radial-gradient(ellipse at 88% 0%,#2e7554,transparent 62%),#103e38;color:#f4fff6;overflow:hidden}
+.hero p{max-width:39ch;margin-bottom:0}
+.kicker,.topic{font-weight:800;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.kicker{color:var(--gold)}
+.topic{color:#286350;margin-bottom:8px}
+.hero-mark{float:right;font-size:clamp(2.4rem,7vw,5rem);line-height:1;margin:0 0 10px 10px}
+ .sidebar h2{font-size:1.16rem;margin-bottom:6px}
+.map-score{color:#ffe29c;font-size:.88rem;font-weight:800;margin:0 0 6px}
+.trail{list-style:none;display:grid;gap:3px;margin:0;padding:8px;border:1px solid #4e7b72;border-radius:14px;background:radial-gradient(ellipse at 7% 64%,#2b5f54 0,transparent 55%),radial-gradient(ellipse at 90% 12%,#386852 0,transparent 60%),#1b4245}
+.zone{position:relative;isolation:isolate;padding:5px 3px 10px;border-radius:8px}
+.zone:not(:last-child)::after{content:"";position:absolute;z-index:-1;left:21px;top:calc(100% - 23px);height:38px;border-left:2px dashed #85b3a3}
+.zone:nth-child(odd)::after{left:auto;right:20px}
+.zone:nth-child(even)::after{left:20px}
+.zone[aria-current]{background:#184945}
+.zone-name{display:flex;justify-content:space-between;gap:5px;align-items:center;margin:0 2px 5px;font-size:.79rem;font-weight:800}
+.zone-name small{color:#ffe7a5;font-weight:700;font-size:.72rem}
+.pins{display:flex;position:relative;justify-content:space-between;align-items:center;list-style:none;padding:0 5px;margin:0}
+.pins::before{content:"";position:absolute;z-index:-1;left:7px;right:7px;top:50%;border-top:2px dashed #85b3a3}
+.zone:nth-child(even) .pins{flex-direction:row-reverse}
+.pin{display:grid;place-items:center;position:relative;z-index:1;width:25px;height:25px;border:1px solid #93b1a8;border-radius:50%;font-weight:850;font-size:.71rem;background:#113437;color:#d3e9e3}
+.pin.done{background:#b9f3cf;color:#143c2d;border-color:#b9f3cf}
+.pin.now{background:#ffe29c;color:#493409;border:2px solid white;box-shadow:0 0 12px #ffe29ca0}
+.pin.prize{transform:rotate(45deg);border-radius:5px;width:22px;height:22px;margin:0 2px;border-color:#e4c987}
+.pin.prize span{transform:rotate(-45deg)}
+.pin.prize.done{background:#ffe29c;color:#493409}
+.trail-help{font-size:.74rem;color:#d1ebe1;margin:8px 0 0}
+.trivia-ladder{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px;padding:0}
+.trivia-ladder li{padding:4px 10px;border-radius:8px;background:#e8f4ed;font-size:.84rem;font-weight:750}
+.trivia-ladder [aria-current]{background:#155448;color:white}
+.trivia-ladder .ladder-bonus{background:#ffebbd;color:#543904}
+.pin.prize.perfect{outline:2px solid white;outline-offset:1px}
+.trivia-options{display:grid;gap:8px}
+.trivia-option{display:flex;gap:10px;cursor:pointer;padding:10px 12px;border:1px solid #b7cec3;border-radius:9px}
+.trivia-option:has(:checked){background:#e6f7eb;border-color:#347758}
+.trivia-option input{width:18px;margin:0;accent-color:#185448}
+.final-score{font-size:clamp(1.7rem,5vw,2.6rem);font-weight:850;color:#144b3a;margin-bottom:0}
+.score-copy{margin-top:12px}
+.score-copy input{width:100%;font-weight:500}
+.action-link{padding:10px 15px;border-radius:9px;font-weight:750;background:var(--pine);color:white;text-decoration:none}
+.action-link:hover{background:#21594f}
+meter{display:block;width:100%;height:14px;accent-color:#83e6b0}
+.sidebar .count{font-size:.85rem;color:#e1f4ec;margin:4px 0 11px}
+.brief,.lesson,.branch,.note{padding:14px 16px;border-radius:12px;margin:0 0 17px}
+.brief,.lesson{background:var(--light);border-left:4px solid #378a68}
+.lesson summary,.brief summary{cursor:pointer;font-weight:800}
+.lesson p{margin:8px 0 0}
+.prompt{font-size:1.1rem}
+.prompt p:last-child,.note p:last-child,.brief p:last-child{margin-bottom:0}
+.branch{background:#fff3dd;border:1px solid #dca04c}
+.branch h2{font-size:1.48rem}
+.note{background:var(--light);margin-top:16px;margin-bottom:0}
+.note.bad{background:#fff2df;color:#6d3415}
+.note.good{background:#e6f7eb;color:#164d35}
+.fields{display:grid;gap:12px;margin:18px 0}
+label{display:grid;gap:4px;font-weight:700}
+input,button{font:inherit}
+input{min-width:0;width:min(100%,375px);padding:9px 11px;border:1px solid #7c9990;background:white;border-radius:8px;color:inherit}
+input[aria-invalid="true"]{border:2px solid #ab4e29}
+input:disabled{background:#edf5ef;color:#25473d;opacity:1}
+button{appearance:none;border:0;cursor:pointer;font-weight:750;padding:10px 15px;border-radius:9px;background:var(--pine);color:white}
+button:hover{background:#21594f}
+button.secondary{color:#204c42;background:#e5f0ea;border:1px solid #c7dcd1}
+button.secondary:hover{background:#d6eadf}
+button.quiet{background:transparent;color:#f1fff7;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-size:.86rem}
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}
+:focus-visible{outline:3px solid #b45b09;outline-offset:3px}
+header :focus-visible,.sidebar :focus-visible{outline-color:#fed38d}
+table{border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid #a4b9af;text-align:center;padding:4px 11px}
+th{background:#e8f4ed}
+.eq{font-family:ui-monospace,monospace;font-weight:650;white-space:nowrap}
+canvas{max-width:100%;height:auto;display:block;margin:10px 0;background:white;border:1px solid var(--line);border-radius:9px}
+.completed-code{display:inline-block;letter-spacing:.1em;font-weight:850;border:1px solid #87a398;padding:8px 12px;border-radius:8px;background:#e6f7eb}
+[hidden]{display:none!important}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.sidebar{padding:14px}.trail{max-width:430px}.sidebar .count{margin:0 0 8px}.sidebar meter{margin-bottom:3px}}
+@media(max-width:420px){.wrap{width:calc(100% - 22px);padding-top:14px}.top-actions span{display:none}.hero-mark{float:none;display:block}.actions button{min-height:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">❄ North Pole Dispatch</div><div class="top-actions"><span>Grade 8 Math</span><button class="quiet" id="report" type="button" hidden>Download progress</button></div></header>
+<div class="layout">
+<article id="screen"></article>
+<aside class="sidebar" aria-label="Mission progress">
+<h2>Delivery map</h2>
+<p class="map-score" id="map-score" aria-live="polite"></p>
+<meter id="meter" min="0" max="22" value="0" aria-label="Main checkpoints cleared"></meter>
+<p class="count" id="count"></p>
+<ol class="trail" id="route"></ol>
+<p class="trail-help">★ Trivia break after every two math stops</p>
+</aside>
+</div>
+</div>
+<noscript><p style="background:white;padding:16px">Open this downloaded file in a browser with JavaScript enabled so you can check your answers.</p></noscript>
+<script>
+'use strict';
+const chapters = [
+  ['🟢','The Grinch','Equations','The Grinch put four equation locks on the gift vault. Get through them before he installs a fifth.'],
+  ['🎁','Buddy the Elf','Transformations','Buddy hit every button on the wrapping machine. Fix the gift tags before it shrink-wraps the sleigh.'],
+  ['🏠','Kevin McCallister','Angles and triangles','Kevin rigged the rooftop with decoy snowball launchers. Check the angles so the delivery crew can cross safely.'],
+  ['⛄','Frosty','Graphing and writing linear equations','Frosty left his route map next to the cocoa machine. Rebuild the coordinates and equations before the ink runs.'],
+  ['🦌','Rudolph','Systems of linear equations','Rudolph can guide two crews to a meetup. Read each new strategy before you try it, then locate the shared coordinates.']
+];
+const eq = value => '<span class="eq">' + value + '</span>';
+const gridTable = (headers, rows) => '<table><thead><tr>' + headers.map(cell=>'<th scope="col">'+cell+'</th>').join('') +
+  '</tr></thead><tbody>' + rows.map(row=>'<tr>'+row.map((cell,index)=>index===0?'<th scope="row">'+cell+'</th>':'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const cards = [];
+function card(chapter,section,title,prompt,fields,hint,retry,practice,lesson=''){
+  cards.push({chapter,section,title,prompt,fields,hint,retry,practice,lesson});
+}
+const f = (label,answer,type='number',placeholder='') => ({label,answer,type,placeholder});
+card(0,'1.1','The ribbon lock',
+  'The Grinch sets aside 7 yards of ribbon, including a strip to tie a crooked antler to his dog’s head. He splits the rest among 4 bins, with 6 yards in each. Solve '+eq('(x − 7)/4 = 6')+' for the original amount.',
+  [f('Original yards',31)],'Multiply both sides by 4 to get x − 7 = 24. What must you do to both sides to isolate x?',
+  'Multiply both sides by 4 to get x − 7 = 24. Add 7 to both sides.',
+  ['Solve (n − 3)/2 = 5.',f('n',13),'Multiply by 2 to get n − 3 = 10. Then add 3.']);
+card(0,'1.2','The crooked keypad',
+  'A small Who in pajamas slips past the keypad while the Grinch tugs at the tree. Solve '+eq('3(x − 2) + 6 = 21')+'.',
+  [f('x',7)],'Start by subtracting 6 from both sides: 3(x − 2) = 15. Divide both sides by 3, then undo the subtraction inside the parentheses.',
+  'After dividing by 3, you have x − 2 = 5. Add 2 to both sides.',
+  ['Solve 2(n − 3) + 1 = 11.',f('n',8),'Distribute to get 2n − 6 + 1 = 11. Combine, add 5, then divide by 2.']);
+card(0,'1.3','The three fake passwords',
+  'A train ticket stamped December 24 has three equations printed on it. Solve '+eq('5x + 3 = 2x + 15')+'. Then classify the number of solutions for the two decoys.',
+  [f('Value of x in the first equation',4),f('Solutions for 2(x + 3) = 2x + 8',['none','no','0','no solution','no solutions'],'text','one, none, or infinitely many'),f('Solutions for 3(x − 2) = 3x − 6',['infinite','infinitely many','infinitely many solutions','infinite solutions','all','all real numbers'],'text','one, none, or infinitely many')],
+  'Subtract 2x, then subtract 3 to solve the first equation. On each decoy, distribute first. Once the x-terms cancel, a false statement means none and a true statement means infinitely many.',
+  'For the first equation, 3x = 12. For the decoys, compare 6 with 8 and −6 with −6 after canceling the x-terms.',
+  ['After canceling the variable you get 4 = 9. How many solutions?',f('Number of solutions',['none','no','0','no solution','no solutions'],'text','one, none, or infinitely many'),'A statement such as 4 = 9 is false for every value, so there are no solutions.']);
+card(0,'1.4','The gift-tag formula',
+  'A rectangular gift tag hangs from the strap of a reindeer’s harness, beside a spot where one bell is missing. The tag has perimeter '+eq('P = 2l + 2w')+'. Rearrange on paper to isolate '+eq('w')+', then use your formula when '+eq('P = 32')+' and '+eq('l = 10')+'.',
+  [f('Width formula using P and l. Enter the expression after w =','p/2-l','expression','Use P and lowercase l'),f('Width in inches',6)],
+  'Start with P − 2l = 2w. Divide the whole left side by 2 to isolate w. Use parentheses around P − 2l before typing /2.',
+  'After subtracting, you have P − 2l = 2w. Use parentheses if you divide the whole difference by 2.',
+  ['Rearrange A = 4b to isolate b. If A = 28, what is b?',f('b',7),'Divide both sides by 4, so b = A/4. Then divide 28 by 4.']);
+
+card(1,'2.1–2.2','The tag that took a wrong turn',
+  'Buddy is moving a spaghetti takeout label away from a sticky bottle shaped like a maple leaf. The label starts at '+eq('(−3, 2)')+'. Translate it 5 units right and 4 units down. Then reflect the translated point across the <strong>y-axis</strong>.',
+  [f('After the translation','2,-2','point','(x, y)'),f('After the reflection','-2,-2','point','(x, y)')],
+  'Start with (−3 + 5, 2 − 4). For the reflection, change the sign of the NEW x-coordinate and copy the new y-coordinate.',
+  'Start by finding −3 + 5 and 2 − 4. Reflect that new point by changing the sign of its x-coordinate.',
+  ['Reflect (4, −1) across the y-axis.',f('Reflected point','-4,-1','point','(x, y)'),'A y-axis reflection sends (x, y) to (−x, y).']);
+card(1,'2.3','Spin cycle',
+  'Buddy hears someone singing behind a steamy door and joins in from the cold hallway. As he sings, he rotates the tag at '+eq('(2, −5)')+' by 90° <strong>counterclockwise</strong> about the origin.',
+  [f('Rotated point','5,2','point','(x, y)')],
+  'For a 90° counterclockwise rotation use (x, y) → (−y, x). Here your first coordinate is the opposite of −5 and your second coordinate is the original x-value, 2.',
+  'Put the opposite of −5 first and the original x-coordinate second.',
+  ['Rotate (3, 1) 90° counterclockwise about the origin.',f('Rotated point','-1,3','point','(x, y)'),'Swap the coordinates and negate the original y: (3, 1) becomes (−1, 3).']);
+card(1,'2.4','Duplicate wrapping',
+  'A little Who draws a triangular gift tag for her mom, who has been working late and could use a break. Buddy reflects the tag, then slides it 4 units right. The original side AB is 7 cm long.',
+  [f('Is the new tag congruent to the original?',['yes','y','congruent'],'text','yes or no'),f('Length of the side matching AB in cm',7)],
+  'A reflection and a translation both preserve lengths and angle measures.',
+  'Moving or flipping the tag leaves it the same size. Corresponding sides keep their original lengths.',
+  ['A 4 cm segment is rotated 180° about the origin. What is its new length in cm?',f('Length in cm',4),'A rotation preserves distance, so a 4 cm segment stays 4 cm long.']);
+card(1,'2.5–2.6','Supersize wrapping',
+  'A big reindeer slips away from the sleigh station when he spots his family. His triangular stall sign is dilated about the origin with scale factor 3. One vertex is '+eq('(−2, 1)')+'. A corresponding side on the original triangle is 4 cm long.',
+  [f('New coordinates of that vertex','-6,3','point','(x, y)'),f('Matching side on the larger triangle in cm',12),f('Are the triangles similar?',['yes','y','similar'],'text','yes or no')],
+  'Write (3 × −2, 3 × 1) for the new coordinates. Multiply the 4 cm side by 3. The angles stay the same and every side is scaled by 3.',
+  'Find 3(−2), 3(1) and 3(4). The angle measures stay equal and all corresponding lengths are proportional.',
+  ['Dilate (2, −3) by a scale factor of 2 about the origin.',f('Dilated point','4,-6','point','(x, y)'),'Multiply 2 and −3 by 2 to get 4 and −6.']);
+card(1,'2.7','The wrapping-paper budget',
+  'Two similar pizza boxes sit at the bottom of the stairs to the attic. The corresponding length scale factor is 2 from small to large. One face of the small box has perimeter 18 cm and area 20 cm².',
+  [f('Matching large face perimeter in cm',36),f('Matching large face area in cm²',80)],
+  'Set up the two calculations: perimeter is 18 × 2 and area is 20 × (2 × 2).',
+  'Multiply the perimeter by 2. The length and width each double, so multiply the area by 2 × 2.',
+  ['A similar design is enlarged by a scale factor of 3. The original area is 5 cm². What is the new area?',f('Area in cm²',45),'Use 5 × 3² = 5 × 9.']);
+
+card(2,'3.1','Snowball sightlines',
+  'With water still running from a kitchen tap below, Kevin stretches a diagonal string across two parallel roof rails. Angle A measures 70°. Angle B is <strong>corresponding</strong> to A. Angle C forms a <strong>linear pair</strong> with B.',
+  [f('Angle B in degrees',70),f('Angle C in degrees',110)],
+  'Angle B is the same size as angle A. Then write B + C = 180° and subtract B to find C.',
+  'Copy the given angle measure for B. Subtract B from 180° to find C.',
+  ['Two angles form a linear pair. One measures 75°. Find the other.',f('Other angle in degrees',105),'Subtract 75 from 180 because the angles form a straight line.']);
+card(2,'3.2','The triangular roof',
+  'A red coat is caught on a triangular roof brace after someone slips off the roof. The brace has two interior angles of 40° and 70°. Find the third interior angle and the exterior angle next to it.',
+  [f('Third interior angle in degrees',70),f('Adjacent exterior angle in degrees',110)],
+  'Start with 180 − (40 + 70) to get the missing interior angle. Subtract that result from 180 for the exterior angle.',
+  'Subtract 40 and 70 from 180. Add the two given interior angles to find the exterior angle.',
+  ['Two angles inside a triangle are 50° and 60°. Find the third.',f('Third angle in degrees',70),'Subtract the sum 110 from 180.']);
+card(2,'3.3','The pentagon antenna',
+  'A boy watches a head elf explain the fine print on the North Pole paperwork. Outside, a regular pentagonal frame holds the antenna. Find the sum of its interior angles and the measure of one interior angle.',
+  [f('Interior angle sum in degrees',540),f('One interior angle in degrees',108)],
+  'A pentagon has 5 sides, so use (5 − 2) × 180° for the total. Divide by 5 to get one angle.',
+  'Use n = 5, so the pentagon can be split into three triangles. Divide the total by 5 to get one angle.',
+  ['Find the interior angle sum of a hexagon.',f('Sum in degrees',720),'A six-sided polygon can be split into 6 − 2 = 4 triangles. Multiply 4 by 180.']);
+card(2,'3.4','The mystery shadow',
+  'Beside a tree-shaped door in the woods, a 4-foot snowman casts a 6-foot shadow. At the same time the roof antenna casts an 18-foot shadow. The triangles are similar.',
+  [f('Height of the antenna in feet',12)],
+  'Compare the shadows first: 18 ÷ 6 gives the scale factor. Use the same multiplier on the 4-foot height.',
+  'The shadow is 3 times as long. Multiply 4 by 3, or solve 4/6 = h/18.',
+  ['A 3-foot sign casts a 2-foot shadow. A tree casts a 6-foot shadow. Find the tree height.',f('Height in feet',9),'The shadow is 6 ÷ 2 = 3 times as long. Multiply the height by 3 as well.']);
+
+card(3,'4.1','Rebuild the map',
+  'A ghostly dog’s glowing nose marks the first bend in Frosty’s route. The route follows '+eq('y = 2x − 1')+'. On paper, make a table for x = 0, 1 and 3, plot the points and draw the line. Enter the three y-values.',
+  [f('y when x = 0',-1),f('y when x = 1',1),f('y when x = 3',5)],
+  'For x = 0, write y = 2(0) − 1. Repeat with 1 and 3 in the parentheses. Plot each (x, y) pair with x first.',
+  'The three calculations are 2(0) − 1, 2(1) − 1 and 2(3) − 1.',
+  ['For y = 3x − 2, find y when x = 2.',f('y',4),'Replace x with 2: y = 3(2) − 2.']);
+card(3,'4.2–4.3','Speed check at the cocoa stop',
+  'Two siblings duck low in the back of a cocoa sled for a surprise ride. The sled travels at a constant rate, passing the origin and the points '+eq('(2, 6)')+' and '+eq('(5, 15)')+'. The x-value is time in minutes. The y-value is distance in blocks.',
+  [f('Slope in blocks per minute',3),f('Is the relationship proportional?',['yes','y','proportional'],'text','yes or no'),f('Blocks traveled in 7 minutes',21)],
+  'Use (15 − 6)/(5 − 2) for the slope. A straight line through (0, 0) is proportional. Multiply the slope by 7 to find the distance.',
+  'Compute (15 − 6)/(5 − 2). Multiply the rate by 7 for the last blank.',
+  ['Find the slope between (1, 2) and (3, 10).',f('Slope',4),'Compute (10 − 2)/(3 − 1) = 8/2.']);
+card(3,'4.4','The melting snowbank',
+  'A gust near the chimney sends a fur-trimmed hat into a snowbank. The snowbank height is '+eq('y = −x + 5')+'. Write its slope and y-intercept. On paper, plot the y-intercept and use the slope to find a second point.',
+  [f('Slope',-1),f('y-intercept value',5),f('y when x = 2',3)],
+  'In y = mx + b, write −x as −1x so you can see the slope. The constant gives the starting height. For x = 2, use y = −(2) + 5.',
+  'The line starts at y = 5 and drops 1 each time x goes up by 1.',
+  ['What is the y-intercept value of y = 3x − 2?',f('y-intercept value',-2),'The constant in y = mx + b is b, so the y-intercept value is −2.']);
+card(3,'4.5','The intercept shortcut',
+  'A party candle sticks out of the snow beside the back road. The road follows '+eq('2x + 3y = 12')+'. Find the two intercepts. Sketch the road through them on paper.',
+  [f('x-intercept as a point','6,0','point','(x, y)'),f('y-intercept as a point','0,4','point','(x, y)')],
+  'For the x-intercept, plug in y = 0 and solve 2x = 12. Enter your result as (x, 0). For the y-intercept, plug in x = 0, solve 3y = 12, and enter (0, y).',
+  'Set y = 0 and solve 2x = 12. Then set x = 0 and solve 3y = 12.',
+  ['Find the x-intercept of 3x + 2y = 15.',f('x-intercept','5,0','point','(x, y)'),'Set y = 0. Then 3x = 15, so the point is (5, 0).']);
+card(3,'4.6–4.7','Frosty’s last two footprints',
+  'Small rabbit prints cross the trail beside a dropped magician’s hat. The straight trail passes through '+eq('(2, 7)')+' and '+eq('(5, 13)')+'. Find the slope. Use the <strong>first point</strong> to fill in point-slope form, then distribute and isolate y. Write the final slope-intercept equation.',
+  [f('Slope m',2),f('Blank in y − ___ = m(x − x₁)',7),f('Blank in y − y₁ = m(x − ___)',2),f('Final equation as y = mx + b','2x+3','line','Type the full equation')],
+  'Find m with (13 − 7)/(5 − 2). Then write y − 7 = m(x − 2). Substitute your slope, distribute it across x and −2, and add 7 to both sides.',
+  'Distribute the slope on the right. Your intermediate equation is y − 7 = 2x − 4. Add 7 to both sides.',
+  ['A line has slope 3 and passes through (2, 8). In y = 3x + b, find b.',f('b',2),'Substitute 8 for y and 2 for x. Then 8 = 6 + b.']);
+
+card(4,'5.1','Meet at the crossing',
+  'Two routes meet at a snowy mailbox overflowing with children’s envelopes. Santa’s line is '+eq('y = x + 1')+' and Rudolph’s line is '+eq('y = −x + 7')+'. Read the meetup point from the graph. Then enter the y-value each equation gives at that x.'+
+  '<canvas id="meetup" width="350" height="337" aria-label="Graph of Santa’s solid rising line and Rudolph’s dashed falling line." role="img"></canvas>'+
+  '<details><summary>Read the line data as a table</summary>'+gridTable(['x','0','1','2','3','4','5'],[['Santa’s y','1','2','3','4','5','6'],['Rudolph’s y','7','6','5','4','3','2']])+'</details>',
+  [f('Meetup point','3,4','point','(x, y)'),f('Santa’s y at that x',4),f('Rudolph’s y at that x',4)],
+  'Locate the crossing. Trace straight down to read x and straight left to read y. Then put that same x-value into both equations. You can open the table below the graph to check.',
+  'Look at the column where the crews have the same y. Substitute that column’s x-value into both equations to verify the meetup.',
+  ['One line has y-values 2, 3, 4 at x = 0, 1, 2. Another has y-values 6, 5, 4 at the same x-values. Where do the lines meet?',f('Shared point','2,4','point','(x, y)'),'At x = 2, both rules give y = 4.'],
+  'A <strong>system</strong> is two or more equations considered together. A solution to a two-variable system is an ordered pair that makes <strong>both</strong> equations true. On a graph, look for a shared point. For example, '+eq('y = x + 1')+' and '+eq('y = 5 − x')+' both give y = 3 when x = 2, so they cross at '+eq('(2, 3)')+'.');
+card(4,'5.2','Match the two messages',
+  'A woman who used to teach is selling fish near the mailbox. Two crews send their routes to find the same meeting spot. Buddy sends '+eq('y = x + 4')+'. Kevin sends '+eq('y = 2x + 1')+'. Set the expressions for y equal, solve for x, then plug that value into either equation to get y.',
+  [f('x',3),f('y',7)],
+  'Start with x + 4 = 2x + 1. Subtract x so you have 4 = x + 1. Subtract 1, then put your x-value into y = x + 4.',
+  'Subtract x from each side, then subtract 1. Plug your x into y = x + 4.',
+  ['If y = x + 6 and y = 2x + 2, solve x + 6 = 2x + 2 for x.',f('x',4),'Subtract x from both sides to get 6 = x + 2. Then subtract 2.'],
+  '<strong>Substitution</strong> means replacing a variable with an equal expression. Example: if '+eq('y = x + 2')+' and '+eq('y = 8 − x')+', replace y in the second equation with x + 2. Then '+eq('x + 2 = 8 − x')+', so '+eq('2x = 6')+' and '+eq('x = 3')+'. Substitute back: '+eq('y = 3 + 2 = 5')+'. The solution is '+eq('(3, 5)')+'.');
+card(4,'5.3','Cancel the decoy',
+  'A thick mist hides both ends of the runway, so the crew combines the two signals. Add '+eq('x + y = 11')+' and '+eq('x − y = 3')+'. The y-terms cancel. Find x and y.',
+  [f('x',7),f('y',4)],
+  'Add the equations to get 2x = 14. Divide by 2 for x, then put that number into x + y = 11 and subtract it from 11.',
+  'The sum is 2x = 14. Divide by 2, then use the equation x + y = 11 to find y.',
+  ['Add x + y = 9 and x − y = 1. What is x?',f('x',5),'Adding gives 2x = 10. Divide both sides by 2.'],
+  '<strong>Elimination</strong> combines equations so one variable cancels. Example: add '+eq('x + y = 8')+' and '+eq('x − y = 2')+'. Since y + (−y) = 0, the result is '+eq('2x = 10')+'. Then '+eq('x = 5')+', and '+eq('5 + y = 8')+' gives '+eq('y = 3')+'. The solution is '+eq('(5, 3)')+'.');
+const one=['one','1','one solution'];
+const none=['none','no','0','no solution','no solutions'];
+const many=['infinite','infinitely many','infinitely many solutions','infinite solutions','all','all real numbers'];
+card(4,'5.4','Clear every sleigh lane',
+  'An elf leaves a tiny dental mirror beside three pairs of sleigh routes. Count the solutions to each system.'+
+  gridTable(['Pair','First line','Second line'],[['A',eq('y = 2x + 3'),eq('y = 2x − 1')],['B',eq('y = x + 4'),eq('2y = 2x + 8')],['C',eq('y = −x + 3'),eq('y = x + 3')]]),
+  [f('Pair A',none,'text','one, none, or infinitely many'),f('Pair B',many,'text','one, none, or infinitely many'),f('Pair C',one,'text','one, none, or infinitely many')],
+  'For B, divide every term of 2y = 2x + 8 by 2. On each pair, compare the slopes first. If they match, compare the y-intercepts to tell whether the lines are parallel or identical.',
+  'A: same slope, different intercepts. B: same slope and same intercept. C: different slopes.',
+  ['How many solutions do y = 3x + 1 and y = 3x + 7 have?',f('Number of solutions',none,'text','one, none, or infinitely many'),'These lines have the same slope and different y-intercepts. They are parallel and never meet.'],
+  'Lines with <strong>different slopes</strong> cross once. Lines with the <strong>same slope and different y-intercepts</strong> are parallel and never meet. Equations for the <strong>same line</strong> share every point, so they have infinitely many solutions. Example: '+eq('y = 2x + 1')+' and '+eq('2y = 4x + 2')+' describe the same line. Divide the second equation by 2 to see it.');
+
+const mainCount=cards.length;
+const COMPLETION_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeEQbKlrSV5WMtBjEU3XUIQnXRmqBBfrLuwvT17prZJwDVNug/viewform?usp=publish-editor';
+const COMPLETION_PHRASE = 'SLEIGH CLEARED';
+const trivia = [
+  {movie:'How the Grinch Stole Christmas! (1966)', after:2, questions:[
+    ['The makeshift sleigh team','What does the Grinch tie to Max so he can pass for a reindeer?',['A pair of twigs','A single antler','A pair of antlers','A pointed hat'],1],
+    ['A late-night witness','Which young Who catches the Grinch taking the Christmas tree?',['Jovie','Clarice','Cindy Lou Who','Karen'],2],
+    ['The Grinch’s change of heart','How many sizes does the Grinch’s heart grow at the end?',['Three','Two','Four','Five'],0]
+  ]},
+  {movie:'The Polar Express (2004)', after:4, questions:[
+    ['The surprise departure','On which night does the train stop outside the boy’s house?',['The night after Christmas','New Year’s Eve','Christmas Eve','The night before Christmas Eve'],2],
+    ['The first gift','Where does the first gift Santa gives the boy come from?',['The conductor’s pocket','A reindeer’s harness','Under the giant tree','The engine’s front bumper'],1],
+    ['The conductor','Which actor plays the conductor and also voices Santa?',['Tim Allen','Kurt Russell','Jim Carrey','Tom Hanks'],3]
+  ]},
+  {movie:'Elf (2003)', after:6, questions:[
+    ['Buddy’s unusual dinner','What does Buddy pour over his spaghetti?',['Maple syrup','Chocolate milk','Melted frosting','Apple juice'],0],
+    ['Buddy’s day job','Which department store does Buddy work at?',['Macy’s','Nordstrom','Gimbels','Bloomingdale’s'],2],
+    ['The surprise duet','Which song is Jovie singing when Buddy joins in from outside the shower?',['Jingle Bell Rock','Baby, It’s Cold Outside','Winter Wonderland','Let It Snow!'],1]
+  ]},
+  {movie:'The Grinch (2018)', after:8, questions:[
+    ['Cindy-Lou’s Christmas wish','What does Cindy-Lou want Santa to do for her mom?',['Find her a new house','Bring her a new sleigh','Get her a bigger Christmas tree','Make her life easier'],3],
+    ['A replacement sleigh puller','What is the name of the big reindeer the Grinch recruits?',['Fred','Donner','Ralph','Comet'],0],
+    ['An unexpected goodbye','Why does the Grinch let the reindeer go before the heist?',['The reindeer hurt his leg','The reindeer ate the harness','The reindeer reunited with his family','The reindeer belonged to the mayor'],2]
+  ]},
+  {movie:'Home Alone (1990)', after:10, questions:[
+    ['After the pizza argument','Where is Kevin sent to sleep the night before his family leaves?',['In the basement','In the attic','In a guest room','On the living-room couch'],1],
+    ['The burglars’ calling card','What do Harry and Marv leave running in the houses they rob?',['The oven','The television','The sprinklers','The water taps'],3],
+    ['The neighbor who helps','Which neighbor comes to Kevin’s rescue with a shovel?',['Old Man Marley','Mr. Duncan','Uncle Frank','Gus Polinski'],0]
+  ]},
+  {movie:'The Santa Clause (1994)', after:12, questions:[
+    ['The rooftop accident','What does Scott put on after Santa falls from the roof?',['Santa’s boots only','Santa’s red suit','Santa’s watch','Santa’s belt only'],1],
+    ['The surprise passenger','Who joins Scott for his first trip in the sleigh?',['His son Charlie','His ex-wife Laura','His boss','His neighbor'],0],
+    ['The rules of the job','Which elf explains that putting on the suit made Scott the new Santa?',['Judy','Curtis','Hermey','Bernard'],3]
+  ]},
+  {movie:'The Nightmare Before Christmas (1993)', after:14, questions:[
+    ['The holiday doors','What shape is the door Jack opens to enter Christmas Town?',['A wrapped present','A candy cane','A Christmas tree','A snowman'],2],
+    ['Jack’s unusual sleigh guide','Which character uses a glowing nose to guide Jack’s sleigh?',['Zero','Oogie Boogie','Sally','Lock'],0],
+    ['The scientist in the tower','Who created Sally?',['The Mayor','Oogie Boogie','Jack Skellington','Dr. Finkelstein'],3]
+  ]},
+  {movie:'The Christmas Chronicles (2018)', after:16, questions:[
+    ['An unexpected ride','Where do Kate and Teddy hide to get a close look at Santa?',['Inside his toy sack','In his sleigh','Under his coat','In his workshop'],1],
+    ['Santa’s actor','Who plays Santa in the movie?',['Tim Allen','Tom Hanks','Kurt Russell','Will Ferrell'],2],
+    ['Santa’s missing gear','Which item does Santa say helps him move through chimneys?',['His gloves','His belt','His boots','His hat'],3]
+  ]},
+  {movie:'Frosty the Snowman (1969)', after:18, questions:[
+    ['Frosty’s first words','What does Frosty say when he first comes to life?',['Merry Christmas!','Happy birthday!','Let it snow!','Where am I?'],1],
+    ['The disappearing hat','Which magician wants the hat that brought Frosty to life?',['Professor Snow','Mr. Marley','Professor Hinkle','Yukon Cornelius'],2],
+    ['The rabbit who helps','What is the name of the magician’s rabbit?',['Hocus Pocus','Snowball','Jack Frost','Mr. Twinkle'],0]
+  ]},
+  {movie:'Klaus (2019)', after:20, questions:[
+    ['A new kind of mail','What do the children send to get toys from Klaus?',['Coins','Drawings only','Letters','Ornaments'],2],
+    ['Alva’s other job','What was Alva trained to be before she ran a fish shop?',['A dentist','A teacher','A postmaster','A toymaker'],1],
+    ['The town on the island','What is the name of the town where Jesper is sent?',['Whoville','Arendelle','Halloween Town','Smeerensburg'],3]
+  ]},
+  {movie:'Rudolph the Red-Nosed Reindeer (1964)', after:22, questions:[
+    ['Trouble on the runway','Why does Santa need Rudolph to lead the sleigh?',['The snow is too deep to take off','The other reindeer lose the map','The sleigh is out of fuel','The fog makes it hard to see'],3],
+    ['Hermey’s plan','What does Hermey want to do instead of making toys?',['Become a dentist','Deliver the mail','Train reindeer','Run a bakery'],0],
+    ['The prospector','Who travels with Rudolph and carries a prospecting pick?',['Sam','Donner','Yukon Cornelius','King Moonracer'],2]
+  ]}
+];
+const triviaAtStop=new Map(trivia.map((round,index)=>[round.after,index]));
+const triviaPoints=[100,200,300];
+const perfectRoundBonus=100;
+const maxTriviaScore=trivia.length*(triviaPoints.reduce((sum,value)=>sum+value,0)+perfectRoundBonus);
+const locations=['Gift Vault','Wrap Works','McCallister Roof','Cocoa Crossing','Sleigh Runway'];
+
+card(4,'Bonus','Two cocoa crews',
+  'Buddy starts with 9 cocoa kits and packs 2 more per minute. Frosty starts with 3 kits and packs 4 more per minute. Let x be minutes and y be total kits. Write both rules and find when their totals match.',
+  [f('Buddy’s equation','2x+9','line','y = …'),f('Frosty’s equation','4x+3','line','y = …'),f('Shared point (minutes, kits)','3,15','point','(x, y)')],
+  'Starting kits give the y-intercept. Kits per minute give the slope.',
+  'Set 2x + 9 = 4x + 3, find x, then substitute to get y.',
+  ['A crew begins with 4 kits and packs 3 more per minute. Write its equation.',f('Equation','3x+4','line','y = …'),'Start with 4 kits and add 3x kits, so y = 3x + 4.']);
+card(4,'Bonus','Same trail, different directions?',
+  'Frosty read these coordinates off an old map: '+eq('(2, 5)')+' and '+eq('(4, 9)')+'. Write the equation of his line in slope-intercept form, then compare it with Rudolph’s route '+eq('2y = 4x + 2')+'.',
+  [f('Frosty’s equation','2x+1','line','y = …'),f('Number of shared points',many,'text','one, none, or infinitely many')],
+  'Use rise/run to find the slope, then plug one point into y = mx + b. Simplify Rudolph’s equation.',
+  'The slope is 2. Use 5 = 2(2) + b. Divide Rudolph’s equation by 2 and compare.',
+  ['A line has slope 2 and goes through (3, 8). Find its y-intercept value.',f('y-intercept value',2),'Use 8 = 2(3) + b, so subtract 6 from 8.']);
+card(4,'Bonus','The last GPS ping',
+  'The two tracking signals are '+eq('y = 3x − 2')+' and '+eq('y = −x + 6')+'. Find their shared point. Verify it on paper using both equations.',
+  [f('Shared point','2,4','point','(x, y)')],
+  'Substitute by setting 3x − 2 equal to −x + 6.',
+  'Add x and add 2 to get 4x = 8. Plug that x-value into either original equation.',
+  ['If 2x + 1 = −x + 10, what is x?',f('x',3),'Add x and subtract 1 to get 3x = 9.']);
+
+const clean = raw => raw.toLowerCase().trim().replace(/[−–—]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/½/g,'1/2').replace(/\s+/g,'');
+function number(raw){
+  const value=clean(raw).replace(/°$/,'');
+  const decimal='[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)';
+  if(!new RegExp('^'+decimal+'(?:/'+decimal+')?$').test(value)) return NaN;
+  const [top,bottom='1']=value.split('/');
+  return Number(bottom)===0?NaN:Number(top)/Number(bottom);
+}
+function close(a,b){return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-9;}
+function affine(raw){
+  const value=clean(raw).replace(/\[/g,'(').replace(/\]/g,')');
+  const tokens=value.match(/\d+(?:\.\d*)?|\.\d+|[xpl()+*/-]/g)||[];
+  if(tokens.join('')!==value||tokens.length>70) return null;
+  let index=0;
+  const variable=token=>['x','p','l'].indexOf(token);
+  const constant=n=>[n,0,0,0];
+  function atom(){
+    const token=tokens[index++];
+    if(token==='-'||token==='+'){
+      const sign=token==='-'?-1:1;
+      return atom().map(n=>sign*n);
+    }
+    if(token==='('){
+      const inner=sum();
+      if(tokens[index++]!==')') throw Error('parenthesis');
+      return inner;
+    }
+    const slot=variable(token);
+    if(slot>=0){const term=constant(0);term[slot+1]=1;return term;}
+    if(token===undefined||!Number.isFinite(Number(token))) throw Error('token');
+    return constant(Number(token));
+  }
+  const scalar=term=>term.slice(1).every(n=>n===0);
+  function product(){
+    let left=atom();
+    while(index<tokens.length){
+      const token=tokens[index];
+      const explicit=token==='*'||token==='/';
+      const implicit=token==='('||variable(token)>=0;
+      if(!explicit&&!implicit) break;
+      if(explicit) index++;
+      const right=atom();
+      if(token==='/'){
+        if(!scalar(right)||right[0]===0) throw Error('divisor');
+        left=left.map(n=>n/right[0]);
+      }else if(scalar(left)) left=right.map(n=>n*left[0]);
+      else if(scalar(right)) left=left.map(n=>n*right[0]);
+      else throw Error('nonlinear');
+    }
+    return left;
+  }
+  function sum(){
+    let left=product();
+    while(tokens[index]==='+'||tokens[index]==='-'){
+      const sign=tokens[index++]==='+'?1:-1;
+      const right=product();
+      left=left.map((n,i)=>n+sign*right[i]);
+    }
+    return left;
+  }
+  try{const term=sum();return index===tokens.length?term:null;}catch{return null;}
+}
+function matches(raw,field){
+  const {type,answer}=field;
+  const value=clean(raw);
+  if(!value) return false;
+  if(type==='number') return close(number(raw),answer);
+  if(type==='text') return answer.some(option=>clean(option)===value.replace(/[.!]$/,''));
+  if(type==='point'){
+    const point=value.replace(/^[(]/,'').replace(/[)]$/,'').split(',');
+    return point.length===2&&answer.split(',').every((target,index)=>close(number(point[index]),Number(target)));
+  }
+  if(type==='line'&&!value.startsWith('y=')) return false;
+  const input=affine(value.replace(/^[wy]=/,''));
+  const target=affine(answer);
+  return input!==null&&target.every((n,index)=>close(input[index],n));
+}
+
+const screen=document.querySelector('#screen');
+const report=document.querySelector('#report');
+const storageKey='north-pole-lockdown-mrs-owens-map-v4';
+function fresh(){return {name:'',index:0,phase:'question',tries:0,detourTries:0,answers:[],attempts:[],detours:0,draft:[],bonus:false,started:false,trivia:{}};}
+let progress=fresh();
+let autosave=true;
+try{
+  const saved=localStorage.getItem(storageKey);
+  if(saved) progress=JSON.parse(saved);
+}catch{autosave=false;}
+function save(){
+  try{localStorage.setItem(storageKey,JSON.stringify(progress));}
+  catch{autosave=false;}
+}
+function escapeHtml(value){
+  const node=document.createElement('span');
+  node.textContent=String(value);
+  return node.innerHTML.replace(/"/g,'&quot;');
+}
+function focusHeading(){
+  const heading=screen.querySelector('h1,h2');
+  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+}
+function triviaResult(index,choices=[]){
+  const {questions}=trivia[index];
+  let points=0;
+  let correct=0;
+  for(const [level,choice] of choices.entries()){
+    if(choice!==questions[level][3]) break;
+    points+=triviaPoints[level];
+    correct++;
+  }
+  const perfect=correct===questions.length;
+  const ended=perfect||correct<choices.length;
+  return {points:points+(perfect?perfectRoundBonus:0),correct,answered:choices.length,perfect,ended};
+}
+function triviaTotals(){
+  return Object.entries(progress.trivia).reduce((total,[index,round])=>{
+    const result=triviaResult(index,round.choices);
+    return {
+      points:total.points+result.points,
+      correct:total.correct+result.correct,
+      answered:total.answered+result.answered,
+      perfect:total.perfect+Number(result.perfect),
+      played:total.played+Number(result.ended)
+    };
+  },{points:0,correct:0,answered:0,perfect:0,played:0});
+}
+function triviaPin(index){
+  if(index===undefined)return '';
+  const playing=progress.phase==='trivia'&&triviaAtStop.get(progress.index)===index;
+  const result=triviaResult(index,progress.trivia[index]?.choices);
+  const stateClass=result.ended?' done'+(result.perfect?' perfect':''):playing?' now':'';
+  const label='Trivia round '+(index+1)+' · '+(result.ended?result.points+' points'+(result.perfect?' including bonus':''):playing?'open':'locked');
+  return '<li class="pin prize'+stateClass+'" aria-label="'+label+'" title="'+label+'"><span>'+(result.ended&&!result.points?'–':'★')+'</span></li>';
+}
+function route(){
+  const cleared=Math.min(progress.index+(progress.phase==='correct'?1:0),mainCount);
+  const active=progress.phase==='trivia'?cards[progress.index-1].chapter:
+    progress.started&&!progress.bonus&&progress.index<mainCount?cards[progress.index].chapter:-1;
+  const totals=triviaTotals();
+  document.querySelector('#meter').max=mainCount;
+  document.querySelector('#meter').value=cleared;
+  document.querySelector('#count').textContent=cleared+' of '+mainCount+' math stops cleared';
+  document.querySelector('#map-score').textContent='★ '+totals.points+' movie trivia points';
+  document.querySelector('#route').innerHTML=chapters.map(([icon,name],chapter)=>{
+    const mathStops=cards.slice(0,mainCount).map((card,i)=>{
+      if(card.chapter!==chapter) return '';
+      const done=i<cleared;
+      const open=progress.started&&!progress.bonus&&i===progress.index&&!done&&progress.phase!=='trivia';
+      const state=done?'cleared':open?'current':'locked';
+      return '<li class="pin'+(done?' done':open?' now':'')+'" aria-label="Math stop '+(i+1)+' '+state+'" title="Math stop '+(i+1)+' '+state+'">'+(done?'✓':i+1)+'</li>'+triviaPin(triviaAtStop.get(i+1));
+    }).join('');
+    return '<li class="zone" '+(chapter===active?'aria-current="step"':'')+'><div class="zone-name"><span>'+icon+' '+locations[chapter]+'</span><small>'+
+      name+'</small></div><ol class="pins">'+mathStops+'</ol></li>';
+  }).join('');
+  report.hidden=!progress.started;
+}
+function renderTrivia(){
+  const roundIndex=triviaAtStop.get(progress.index);
+  const {movie,questions}=trivia[roundIndex];
+  const round=progress.trivia[roundIndex]||{choices:[],reviewing:false};
+  const result=triviaResult(roundIndex,round.choices);
+  const level=round.choices.length-Number(round.reviewing);
+  const [topic,question,options,answer]=questions[level];
+  const points=triviaPoints[level];
+  const ladder=triviaPoints.map((value,i)=>{
+    const marked=i<result.correct?' ✓':i===result.correct&&result.ended?' missed':'';
+    return '<li'+(i===level?' aria-current="step"':'')+'>'+value+marked+'</li>';
+  }).join('');
+  const headline='<div class="topic">★ Movie trivia · Round '+(roundIndex+1)+' / '+trivia.length+'</div><h2>'+movie+'</h2>'+
+    '<ol class="trivia-ladder" aria-label="Point tiers">'+ladder+'<li class="ladder-bonus">+'+perfectRoundBonus+' bonus for all three</li></ol>';
+  if(!round.reviewing){
+    screen.innerHTML=headline+'<p>Clear this question to unlock the next tier. One miss ends the round, and you keep the points you’ve earned.</p>'+
+      '<div class="topic">'+topic+' · '+points+' points</div><p class="prompt">'+question+'</p>'+
+      '<form id="trivia-answer"><div class="trivia-options">'+options.map((option,index)=>
+        '<label class="trivia-option"><input type="radio" name="choice" value="'+index+'" required>'+option+'</label>').join('')+
+      '</div><div class="actions"><button>Lock in answer</button></div></form>';
+    screen.querySelector('#trivia-answer').addEventListener('submit',event=>{
+      event.preventDefault();
+      if(round.choices.length!==level||round.reviewing)return;
+      const value=event.currentTarget.elements.choice.value;
+      if(value==='')return;
+      round.choices.push(Number(value));
+      round.reviewing=true;
+      progress.trivia[roundIndex]=round;
+      save();render();
+    });
+    return;
+  }
+  const correct=round.choices[level]===answer;
+  const feedback=correct?'Correct · +'+points+' points':'Missed it · 0 points for this question';
+  const bonus=result.perfect?'<p><strong>Perfect round! +'+perfectRoundBonus+' bonus points.</strong></p>':'';
+  const next=result.ended?(progress.index===mainCount?'See your final score':'Continue the route'):
+    'Play the '+triviaPoints[level+1]+'-point question';
+  screen.innerHTML=headline+'<p>'+question+'</p><div class="note '+(correct?'good':'bad')+'"><p><strong>'+feedback+
+    '</strong></p><p>The answer is <strong>'+options[answer]+'</strong>.</p>'+bonus+
+    '<p>This round: <strong>'+result.points+' points</strong>. Running total: <strong>'+triviaTotals().points+
+    ' points</strong>.</p></div><div class="actions"><button id="after-trivia">'+next+' →</button></div>';
+  screen.querySelector('#after-trivia').onclick=()=>{
+    if(result.ended)progress.phase='question';
+    else round.reviewing=false;
+    save();render();
+  };
+}
+async function copyFinishField(input,status,confirmation){
+  try{
+    if(!navigator.clipboard)throw Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(input.value);
+    status.textContent=confirmation;
+  }catch{
+    input.focus();input.select();
+    status.textContent=document.execCommand?.('copy')?confirmation:'Text selected. Press Ctrl+C or use your device’s Copy command.';
+  }
+}
+function renderFinish(){
+  const bonusDone=progress.index===cards.length;
+  const {points,correct,answered,perfect}=triviaTotals();
+
+  screen.innerHTML='<div class="kicker" style="color:#286350">Dispatch confirmed</div><h2>'+(bonusDone?'Overtime cleared!':'Christmas deliveries are back on!')+'</h2>'+
+    '<p>All '+mainCount+' math stops cleared'+(bonusDone?' and all three overtime deliveries made it.':'.')+'</p>'+
+    '<p class="final-score">'+points+' / '+maxTriviaScore+' trivia points</p><p>'+correct+' correct out of '+answered+' answered · '+perfect+' of '+trivia.length+' perfect rounds</p>'+
+    '<div class="note"><h3>Submit to Mrs. Owens</h3><p>Copy each value into its matching question in the form.</p>'+
+    '<label class="score-copy">Completion phrase<input id="completion-phrase" class="completed-code" readonly value="'+escapeHtml(COMPLETION_PHRASE)+'"></label>'+
+    '<div class="actions"><button type="button" class="secondary" id="copy-completion">Copy completion phrase</button></div>'+
+    '<label class="score-copy">Movie trivia score<input id="form-score" readonly value="'+points+'"></label>'+
+    '<div class="actions"><button type="button" class="secondary" id="copy-form-score">Copy movie trivia score</button>'+
+    '<a class="action-link" href="'+escapeHtml(COMPLETION_FORM)+'" target="_blank" rel="noopener">Submit completion form</a></div>'+
+    '<p id="completion-copy-status" role="status"></p></div>'+
+    '<p style="margin-top:14px">On your scratch paper, explain in one sentence what it means for a point to solve a system.</p>'+
+    '<div class="actions"><button id="finish-download" class="secondary">Download progress</button>'+
+    (bonusDone?'':'<button id="bonus" class="secondary">Try overtime deliveries →</button>')+'</div>';
+  screen.querySelector('#finish-download').onclick=download;
+  const phraseField=screen.querySelector('#completion-phrase');
+  const formScoreField=screen.querySelector('#form-score');
+  screen.querySelector('#copy-completion').onclick=()=>copyFinishField(phraseField,screen.querySelector('#completion-copy-status'),'Completion phrase copied.');
+  screen.querySelector('#copy-form-score').onclick=()=>copyFinishField(formScoreField,screen.querySelector('#completion-copy-status'),'Movie trivia score copied.');
+  const bonus=screen.querySelector('#bonus');
+  if(bonus) bonus.onclick=()=>{progress.bonus=true;save();render();};
+}
+function render(focus=true){
+  route();
+  if(!progress.started){
+    screen.innerHTML='<div class="hero"><span class="hero-mark" aria-hidden="true">🛷</span><div class="kicker">Mrs. Owens · Christmas math mission</div><h1>North Pole Lockdown</h1><p>Five locations on the Christmas Eve delivery route went dark. Light up the map and get the crew back in the air.</p></div>'+
+      '<h2>Your assignment</h2><p>Work independently. Use scratch paper and show your work. Type each answer and check it to unlock the next problem. If you miss one, take a short practice detour and then retry the original.</p>'+
+      '<p>Every cleared math problem lights a stop on the map. Every two math stops, a star on the map opens a Christmas movie trivia round. Each round starts at 100 points. Get it right to unlock 200, then 300. Answer all three correctly for a 100-point bonus. A miss ends the round and you keep your points. Watch for movie details in the math scenes. Submit the completion form at the end.</p>'+
+      '<form id="start"><div class="fields"><label>Name or class identifier<input name="student" required maxlength="70" autocomplete="off"></label></div><button>Start mission →</button></form>';
+    screen.querySelector('#start').addEventListener('submit',event=>{
+      event.preventDefault();
+      const name=event.currentTarget.elements.student.value.trim();
+      if(!name) return;
+      progress.name=name;progress.started=true;save();render();
+    });
+  }else if(progress.phase==='trivia'){
+    renderTrivia();
+  }else if((progress.index===mainCount&&!progress.bonus)||progress.index===cards.length){
+    renderFinish();
+  }else{
+    renderCard(cards[progress.index]);
+  }
+  if(focus)focusHeading();
+}
+function renderCard(card){
+  const detour=progress.phase==='detour';
+  const correct=progress.phase==='correct';
+  const triviaUnlocked=!progress.bonus&&triviaAtStop.has(progress.index+1);
+  const chapter=chapters[card.chapter];
+  const heading=detour?'Practice detour':card.title;
+  const tag=progress.bonus?'Overtime '+(progress.index-mainCount+1)+' / '+(cards.length-mainCount):
+    'Checkpoint '+(progress.index+1)+' / '+mainCount+' · Section '+card.section;
+  const intro=progress.index===0||cards[progress.index-1].chapter!==card.chapter?'<p>'+chapter[3]+'</p>':'';
+  const lesson=card.lesson?'<details class="lesson" open><summary>Learn the strategy</summary><p>'+card.lesson+'</p></details>':'';
+  const fields=detour?[card.practice[1]]:card.fields;
+  const values=detour?[]:progress.draft;
+  screen.innerHTML='<div class="topic">'+chapter[0]+' '+chapter[1]+' · '+tag+'</div><h2>'+heading+'</h2>'+
+    (detour?'<div class="branch"><p>The checkpoint stays locked while you practice this related skill. Clear the detour to return to <strong>'+card.title+'</strong>.</p><p><strong>Hint from '+chapter[1]+'</strong><br>'+card.hint+'</p><p>'+card.practice[0]+'</p></div>':
+    intro+lesson+'<div class="prompt">'+card.prompt+'</div>')+
+    '<form id="answer"><div class="fields">'+fields.map((field,i)=>'<label>'+field.label+'<input id="blank-'+i+'" required maxlength="110" autocomplete="off" spellcheck="false" value="'+escapeHtml(values[i]||'')+'" placeholder="'+escapeHtml(field.placeholder)+'" '+(correct?'disabled':'')+'></label>').join('')+
+    '</div><div class="actions">'+(correct?'<button id="next" type="button">'+(triviaUnlocked?'Play movie trivia':'Continue')+' →</button>':'<button type="submit">'+(detour?'Check detour':'Check answer')+'</button><button type="button" class="secondary" id="hint">Get a hint</button>')+
+    '</div></form><div id="feedback" role="status" aria-live="polite"></div>'+
+    (autosave?'':'<p class="note">Keep this tab open. This browser is blocking progress recovery after a reload.</p>');
+  const meetup=screen.querySelector('#meetup');
+  if(meetup) drawMeetup(meetup);
+  if(correct){
+    message('Correct! '+(progress.bonus?'Overtime delivery logged.':'Checkpoint unlocked.'),'good');
+    screen.querySelector('#next').onclick=()=>{
+      progress.index++;
+      progress.phase=triviaUnlocked?'trivia':'question';
+      progress.tries=0;progress.detourTries=0;progress.draft=[];save();render();
+    };
+    return;
+  }
+  if(progress.phase==='retry') message('Back at the checkpoint. '+card.hint,'good');
+  const form=screen.querySelector('#answer');
+  const inputs=[...form.querySelectorAll('input')];
+  if(!detour)form.addEventListener('input',()=>{progress.draft=inputs.map(input=>input.value);save();});
+  screen.querySelector('#hint').onclick=()=>{
+    const hint=detour?card.practice[2]:progress.phase==='retry'?card.retry:card.hint;
+    message(hint,'bad');
+  };
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const values=inputs.map(input=>input.value.trim());
+    const checks=fields.map((field,i)=>matches(values[i],field));
+    if(detour){
+      if(checks[0]){
+        progress.phase='retry';save();render();return;
+      }
+      progress.detourTries++;
+      save();
+      inputs[0].setAttribute('aria-invalid','true');
+      message('Try the practice blank again. '+card.practice[2]+(progress.detourTries>1?' For this practice blank, enter '+(fields[0].type==='line'?'y = ':'')+showAnswer(fields[0])+'.':''),'bad');
+      inputs[0].focus();
+      return;
+    }
+    progress.tries++;
+    progress.draft=values;
+    if(checks.every(Boolean)){
+      progress.answers[progress.index]=values;
+      progress.attempts[progress.index]=progress.tries;
+      progress.phase='correct';save();render();
+      screen.querySelector('#next').focus();
+      return;
+    }
+    if(progress.phase==='question'){
+      progress.detours++;progress.phase='detour';save();render();return;
+    }
+    const firstIncorrect=checks.indexOf(false);
+    checks.forEach((check,i)=>inputs[i].setAttribute('aria-invalid',String(!check)));
+    const labels=fields.filter((_,i)=>!checks[i]).map(field=>field.label).join(' · ');
+    save();
+    message('Recheck '+labels+'. '+card.retry,'bad');
+    inputs[firstIncorrect].focus();
+  });
+}
+function showAnswer(field){
+  if(field.type==='point') return '('+field.answer+')';
+  if(Array.isArray(field.answer)) return field.answer[0];
+  return String(field.answer);
+}
+function message(text,kind){
+  const status=screen.querySelector('#feedback');
+  const paragraph=document.createElement('p');
+  paragraph.className='note '+kind;
+  paragraph.textContent=text;
+  status.replaceChildren(paragraph);
+}
+function drawMeetup(canvas){
+  const ctx=canvas.getContext('2d');
+  const left=48,bottom=283,step=29;
+  const x=n=>left+n*step,y=n=>bottom-n*step;
+  function line(x1,y1,x2,y2){
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  ctx.strokeStyle='#d7e4df';ctx.fillStyle='#193534';ctx.font='13px system-ui';
+  for(let i=0;i<=8;i++){
+    line(x(i),y(0),x(i),y(8));line(x(0),y(i),x(8),y(i));
+    ctx.fillText(i,x(i)-4,y(0)+18);
+    if(i>0)ctx.fillText(i,x(0)-23,y(i)+4);
+  }
+  ctx.strokeStyle='#193534';ctx.lineWidth=1.8;
+  line(x(0),y(0),x(8)+12,y(0));line(x(0),y(0),x(0),y(8)-12);
+  ctx.fillText('x',x(8)+18,y(0)+4);ctx.fillText('y',x(0)-4,y(8)-19);
+  ctx.strokeStyle='#115449';ctx.lineWidth=3;
+  line(x(0),y(1),x(7),y(8));line(49,319,78,319);ctx.fillText('Santa',84,323);
+  ctx.strokeStyle='#9a2d45';ctx.setLineDash([8,5]);
+  line(x(0),y(7),x(7),y(0));line(169,319,198,319);ctx.fillText('Rudolph',204,323);
+}
+function download(){
+  const cleared=Math.min(progress.index+(progress.phase==='correct'?1:0),mainCount);
+  const extra=Math.max(0,progress.index+(progress.phase==='correct'?1:0)-mainCount);
+  const rows=progress.answers.map((values,index)=>{
+    const card=cards[index];
+    const label=index<mainCount?'Checkpoint '+(index+1):'Overtime '+(index-mainCount+1);
+    return label+' | '+card.section+' | '+card.title+' | attempts '+progress.attempts[index]+'\n'+
+      values.map((value,i)=>'  '+card.fields[i].label+' = '+value).join('\n');
+  });
+  const current=cards[progress.index];
+  const totals=triviaTotals();
+  const next=current&&(progress.index<mainCount||progress.bonus)&&progress.phase!=='correct'?['Current problem: '+current.title+(progress.phase==='detour'?' (practice detour)':'')]:[];
+  const text=['North Pole Lockdown — Mrs. Owens','Student: '+progress.name,'Main checkpoints: '+cleared+' / '+mainCount,
+    'Overtime deliveries: '+extra+' / '+(cards.length-mainCount),'Practice detours started: '+progress.detours,
+    'Movie trivia points: '+totals.points+' / '+maxTriviaScore,'Movie trivia correct: '+totals.correct+' / '+totals.answered+' answered',
+    'Perfect trivia rounds: '+totals.perfect+' / '+trivia.length,
+    'Movie trivia rounds played: '+totals.played+' / '+trivia.length,
+    'Mission status: '+(cleared===mainCount&&totals.played===trivia.length?'SLEIGH CLEARED':'In progress'),
+    ...(cleared===mainCount&&totals.played===trivia.length?['Completion phrase: '+COMPLETION_PHRASE]:[]),
+    ...(progress.phase==='trivia'?['Current stop: Movie trivia round '+(triviaAtStop.get(progress.index)+1)]:next),'',...rows].join('\n');
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');
+  const name=progress.name.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'student';
+  link.href=url;link.download='North-Pole-Lockdown-'+name+'.txt';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+report.onclick=download;
+render(false);
+</script>
+</body>
+</html>
