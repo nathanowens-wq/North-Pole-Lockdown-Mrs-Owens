@@ -15,6 +15,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;co
 .brand{font-size:.82rem;letter-spacing:.13em;font-weight:850;text-transform:uppercase}
 .top-actions{display:flex;align-items:center;gap:12px}
 .top-actions span{font-size:.85rem;color:#d6f3e6}
+.save-tools{padding:10px 16px;margin:0 0 16px;color:#e9fff4;background:#14343a;border:1px solid #537970;border-radius:12px}
+.save-tools p{margin:0;font-size:.88rem}
+.save-tools .actions{margin:3px 0;gap:4px 15px}
+.save-tools button.quiet{color:#e9fff4}
+.save-tools :focus-visible{outline-color:#fed38d}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
 article{background:#fbfdf9;border-radius:22px;padding:clamp(20px,4vw,40px);box-shadow:0 12px 32px #0004;min-width:0}
 .sidebar{background:#14343a;color:#e8faf3;border:1px solid #537970;border-radius:19px;padding:18px}
@@ -104,6 +109,15 @@ canvas{max-width:100%;height:auto;display:block;margin:10px 0;background:white;b
 <body>
 <div class="wrap">
 <header><div class="brand">❄ North Pole Dispatch</div><div class="top-actions"><span>Grade 8 Math</span><button class="quiet" id="report" type="button" hidden>Download progress</button></div></header>
+<section class="save-tools" aria-label="Save and resume">
+<p id="save-status" role="status"></p>
+<div class="actions">
+<button class="quiet" id="save-backup" type="button" hidden>Download save file</button>
+<button class="quiet" id="restore-backup" type="button">Restore save file</button>
+<input id="restore-file" type="file" accept=".json,application/json" hidden>
+</div>
+<p id="backup-status" role="status"></p>
+</section>
 <div class="layout">
 <article id="screen"></article>
 <aside class="sidebar" aria-label="Mission progress">
@@ -445,16 +459,114 @@ function matches(raw,field){
 const screen=document.querySelector('#screen');
 const report=document.querySelector('#report');
 const storageKey='north-pole-lockdown-mrs-owens-map-v4';
-function fresh(){return {name:'',index:0,phase:'question',tries:0,detourTries:0,answers:[],attempts:[],detours:0,draft:[],bonus:false,started:false,trivia:{}};}
+const saveStatus=document.querySelector('#save-status');
+const backupButton=document.querySelector('#save-backup');
+const restoreInput=document.querySelector('#restore-file');
+const backupStatus=document.querySelector('#backup-status');
+const backupFormat='north-pole-lockdown-progress';
+
+function fresh(){
+  return {name:'',index:0,phase:'question',tries:0,detourTries:0,answers:[],attempts:[],detours:0,
+    draft:[],detourDraft:'',triviaChoice:null,bonus:false,started:false,trivia:{}};
+}
+function validateProgress(value){
+  if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Invalid progress');
+  const saved={...fresh(),...value};
+  const {name,started,index,phase,bonus,answers,attempts,tries,detours,detourTries,draft,detourDraft,triviaChoice}=saved;
+  const count = n=>Number.isSafeInteger(n)&&n>=0;
+  const input = v=>typeof v==='string'&&v.length<=110;
+  const strings = v=>Array.isArray(v)&&v.every(input);
+  const option = v=>Number.isInteger(v)&&v>=0&&v<=3;
+  const knownPhase=['question','detour','retry','correct','trivia'].includes(phase);
+  const answered=index+Number(phase==='correct');
+  if(started!==true||typeof name!=='string'||!name.trim()||name.length>70||
+    !count(index)||index>cards.length||!knownPhase||typeof bonus!=='boolean'||
+    (index>mainCount&&!bonus)||(bonus&&index<mainCount)||
+    (index===cards.length&&phase!=='question')||
+    (index===mainCount&&!bonus&&!['question','trivia'].includes(phase))||
+    ![tries,detours,detourTries].every(count)||
+    !Array.isArray(answers)||answers.length!==answered||
+    !answers.every((row,i)=>strings(row)&&row.length===cards[i]?.fields.length)||
+    !Array.isArray(attempts)||attempts.length!==answered||!attempts.every(count)||
+    !strings(draft)||draft.length>cards[index]?.fields.length||!input(detourDraft)||
+    (triviaChoice!==null&&!option(triviaChoice))){
+    throw Error('Invalid progress');
+  }
+  if(!saved.trivia||typeof saved.trivia!=='object'||Array.isArray(saved.trivia)||
+    !Object.entries(saved.trivia).every(([key,round])=>{
+      const definition=trivia[Number(key)];
+      return definition&&String(Number(key))===key&&definition.after<=index&&round&&
+        typeof round.reviewing==='boolean'&&Array.isArray(round.choices)&&
+        round.choices.length>0&&round.choices.length<=definition.questions.length&&round.choices.every(option);
+    })) throw Error('Invalid trivia progress');
+  if(phase==='trivia'){
+    const current=triviaAtStop.get(index);
+    if(current===undefined||bonus)throw Error('Invalid trivia stop');
+    const round=saved.trivia[current];
+    if(round&&round.choices.length-Number(round.reviewing)>=trivia[current].questions.length)
+      throw Error('Invalid trivia question');
+  }
+  return saved;
+}
 let progress=fresh();
 let autosave=true;
+let resumed=false;
 try{
   const saved=localStorage.getItem(storageKey);
-  if(saved) progress=JSON.parse(saved);
-}catch{autosave=false;}
+  if(saved){
+    progress=validateProgress(JSON.parse(saved));
+    resumed=true;
+  }
+}catch{
+  autosave=false;
+}
+function showSaveStatus(){
+  backupButton.hidden=!progress.started;
+  const message=!autosave?'Automatic saving is unavailable. Download a save file before closing.':
+    resumed?'Resumed your saved progress.':
+    progress.started?'Progress saved on this browser.':'Reopen the same link in this browser to resume.';
+  if(saveStatus.textContent!==message)saveStatus.textContent=message;
+}
 function save(){
-  try{localStorage.setItem(storageKey,JSON.stringify(progress));}
-  catch{autosave=false;}
+  resumed=false;
+  try{
+    localStorage.setItem(storageKey,JSON.stringify(progress));
+    autosave=true;
+  }catch{
+    autosave=false;
+  }
+  showSaveStatus();
+}
+function downloadProgressBackup(){
+  const backup={format:backupFormat,version:1,activity:storageKey,progress};
+  downloadFile(JSON.stringify(backup), 'application/json', 'North-Pole-Lockdown-Save.json');
+  backupStatus.textContent='Keep this save file. Use Restore save file when you return.';
+}
+async function restoreProgressBackup(event){
+  const file=event.currentTarget.files[0];
+  event.currentTarget.value='';
+  if(!file)return;
+  let restored;
+  try{
+    if(file.size>65536)throw Error('Invalid file');
+    const backup=JSON.parse(await file.text());
+    if(backup?.format!==backupFormat||backup.version!==1)throw Error('Invalid file');
+    if(backup.activity!==storageKey){
+      backupStatus.textContent='This save file belongs to a different class version. Reopen the activity from that class.';
+      return;
+    }
+    restored=validateProgress(backup.progress);
+  }catch{
+    backupStatus.textContent='Choose a North Pole Lockdown save file (.json).';
+    return;
+  }
+  if(progress.started&&JSON.stringify(progress)!==JSON.stringify(restored)&&
+    !window.confirm('Replace the current progress in this browser with the selected save file?'))return;
+  progress=restored;
+  save();
+  resumed=autosave;
+  render();
+  backupStatus.textContent='Save file restored.';
 }
 function escapeHtml(value){
   const node=document.createElement('span');
@@ -519,6 +631,7 @@ function route(){
       name+'</small></div><ol class="pins">'+mathStops+'</ol></li>';
   }).join('');
   report.hidden=!progress.started;
+  showSaveStatus();
 }
 function renderTrivia(){
   const roundIndex=triviaAtStop.get(progress.index);
@@ -538,14 +651,20 @@ function renderTrivia(){
     screen.innerHTML=headline+'<p>Clear this question to unlock the next tier. One miss ends the round, and you keep the points you’ve earned.</p>'+
       '<div class="topic">'+topic+' · '+points+' points</div><p class="prompt">'+question+'</p>'+
       '<form id="trivia-answer"><div class="trivia-options">'+options.map((option,index)=>
-        '<label class="trivia-option"><input type="radio" name="choice" value="'+index+'" required>'+option+'</label>').join('')+
+        '<label class="trivia-option"><input type="radio" name="choice" value="'+index+'" required '+(progress.triviaChoice===index?'checked':'')+'>'+option+'</label>').join('')+
       '</div><div class="actions"><button>Lock in answer</button></div></form>';
-    screen.querySelector('#trivia-answer').addEventListener('submit',event=>{
+    const form=screen.querySelector('#trivia-answer');
+    form.addEventListener('change',event=>{
+      progress.triviaChoice=Number(event.target.value);
+      save();
+    });
+    form.addEventListener('submit',event=>{
       event.preventDefault();
       if(round.choices.length!==level||round.reviewing)return;
       const value=event.currentTarget.elements.choice.value;
       if(value==='')return;
       round.choices.push(Number(value));
+      progress.triviaChoice=null;
       round.reviewing=true;
       progress.trivia[roundIndex]=round;
       save();render();
@@ -635,14 +754,13 @@ function renderCard(card){
   const intro=progress.index===0||cards[progress.index-1].chapter!==card.chapter?'<p>'+chapter[3]+'</p>':'';
   const lesson=card.lesson?'<details class="lesson" open><summary>Learn the strategy</summary><p>'+card.lesson+'</p></details>':'';
   const fields=detour?[card.practice[1]]:card.fields;
-  const values=detour?[]:progress.draft;
+  const values=detour?[progress.detourDraft]:progress.draft;
   screen.innerHTML='<div class="topic">'+chapter[0]+' '+chapter[1]+' · '+tag+'</div><h2>'+heading+'</h2>'+
     (detour?'<div class="branch"><p>The checkpoint stays locked while you practice this related skill. Clear the detour to return to <strong>'+card.title+'</strong>.</p><p><strong>Hint from '+chapter[1]+'</strong><br>'+card.hint+'</p><p>'+card.practice[0]+'</p></div>':
     intro+lesson+'<div class="prompt">'+card.prompt+'</div>')+
     '<form id="answer"><div class="fields">'+fields.map((field,i)=>'<label>'+field.label+'<input id="blank-'+i+'" required maxlength="110" autocomplete="off" spellcheck="false" value="'+escapeHtml(values[i]||'')+'" placeholder="'+escapeHtml(field.placeholder)+'" '+(correct?'disabled':'')+'></label>').join('')+
     '</div><div class="actions">'+(correct?'<button id="next" type="button">'+(triviaUnlocked?'Play movie trivia':'Continue')+' →</button>':'<button type="submit">'+(detour?'Check detour':'Check answer')+'</button><button type="button" class="secondary" id="hint">Get a hint</button>')+
-    '</div></form><div id="feedback" role="status" aria-live="polite"></div>'+
-    (autosave?'':'<p class="note">Keep this tab open. This browser is blocking progress recovery after a reload.</p>');
+    '</div></form><div id="feedback" role="status" aria-live="polite"></div>';
   const meetup=screen.querySelector('#meetup');
   if(meetup) drawMeetup(meetup);
   if(correct){
@@ -657,7 +775,11 @@ function renderCard(card){
   if(progress.phase==='retry') message('Back at the checkpoint. '+card.hint,'good');
   const form=screen.querySelector('#answer');
   const inputs=[...form.querySelectorAll('input')];
-  if(!detour)form.addEventListener('input',()=>{progress.draft=inputs.map(input=>input.value);save();});
+  form.addEventListener('input',()=>{
+    if(detour)progress.detourDraft=inputs[0].value;
+    else progress.draft=inputs.map(input=>input.value);
+    save();
+  });
   screen.querySelector('#hint').onclick=()=>{
     const hint=detour?card.practice[2]:progress.phase==='retry'?card.retry:card.hint;
     message(hint,'bad');
@@ -668,8 +790,9 @@ function renderCard(card){
     const checks=fields.map((field,i)=>matches(values[i],field));
     if(detour){
       if(checks[0]){
-        progress.phase='retry';save();render();return;
+        progress.detourDraft='';progress.phase='retry';save();render();return;
       }
+      progress.detourDraft=values[0];
       progress.detourTries++;
       save();
       inputs[0].setAttribute('aria-invalid','true');
@@ -750,12 +873,18 @@ function download(){
     'Mission status: '+(cleared===mainCount&&totals.played===trivia.length?'SLEIGH CLEARED':'In progress'),
     ...(cleared===mainCount&&totals.played===trivia.length?['Completion phrase: '+COMPLETION_PHRASE]:[]),
     ...(progress.phase==='trivia'?['Current stop: Movie trivia round '+(triviaAtStop.get(progress.index)+1)]:next),'',...rows].join('\n');
-  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
-  const link=document.createElement('a');
   const name=progress.name.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'student';
-  link.href=url;link.download='North-Pole-Lockdown-'+name+'.txt';
+  downloadFile(text,'text/plain;charset=utf-8','North-Pole-Lockdown-'+name+'.txt');
+}
+function downloadFile(content,type,filename){
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const link=document.createElement('a');
+  link.href=url;link.download=filename;
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+backupButton.onclick=downloadProgressBackup;
+document.querySelector('#restore-backup').onclick=()=>restoreInput.click();
+restoreInput.addEventListener('change',restoreProgressBackup);
 report.onclick=download;
 render(false);
 </script>
